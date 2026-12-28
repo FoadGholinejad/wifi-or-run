@@ -1,0 +1,26 @@
+{
+  "name": "wifi-or-run",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "models": "node scripts/generate-furniture.mjs && node scripts/generate-character.mjs",
+    "test:browser": "node tests/capture.mjs && node tests/mobile.mjs && node tests/browser.mjs",
+    "format": "prettier --write src scripts tests index.html vite.config.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/vazirmatn": "^5.2.5",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "playwright-core": "^1.56.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0"
+  }
+}

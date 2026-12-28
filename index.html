@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#06162a" />
+    <link rel="icon" href="/wifi.svg" type="image/svg+xml" />
+    <link rel="preload" href="/night-shift.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="/logo.webp" as="image" />
+    <title>وای‌فای آقا! | Wi-Fi or Run</title>
+  </head>
+  <body>
+    <canvas id="world" aria-label="محیط سه‌بعدی اداره"></canvas>
+    <div id="game" hidden>
+      <div class="vignette"></div>
+      <div id="danger"></div>
+      <div class="topHud">
+        <div id="mission" class="glass">
+          <div id="connection"><i data-icon="wifi"></i><b id="count"></b></div>
+          <span id="objective"></span>
+        </div>
+        <div class="row">
+          <button id="pause" class="circle" aria-label="توقف بازی" data-icon="pause"></button>
+          <span class="glass timer"><i data-icon="timer"></i><b dir="ltr" id="time">۰۰:۰۰</b></span>
+        </div>
+      </div>
+      <div id="status" role="status"></div>
+      <div id="pointer" hidden>
+        <div id="way"><i data-icon="arrow"></i></div>
+        <b id="meters"></b>
+      </div>
+      <div id="aim"></div>
+      <div id="action" hidden><kbd>E</kbd><b id="verb"></b></div>
+      <div id="guide" class="glass"></div>
+      <div id="energy" hidden>
+        <i data-icon="run"></i>
+        <div><span></span></div>
+      </div>
+      <div id="touch">
+        <div id="pad"><div id="knob"></div></div>
+        <button id="use" class="circle" data-icon="hand" aria-label="تعامل"></button>
+        <button id="sprint" class="circle" data-icon="run" aria-label="دویدن"></button>
+      </div>
+    </div>
+    <main id="menu">
+      <div class="poster"></div>
+      <div id="dust"></div>
+      <div class="mainInner">
+        <div class="brand">
+          <h1><img src="/logo.webp" alt="وای‌فای آقا!" draggable="false" /></h1>
+          <div class="subtitle" lang="en" dir="ltr"><i></i>WI-FI OR RUN<i></i></div>
+        </div>
+        <div class="buttons">
+          <button id="start" class="primary"><i data-icon="play"></i>شروع بازی</button>
+          <div class="choices">
+            <button id="help"><i data-icon="gamepad"></i>راهنما</button>
+            <button id="settings"><i data-icon="gear"></i>تنظیمات</button>
+          </div>
+          <div class="record">
+            <i data-icon="cup"></i>بهترین زمان <b class="best" dir="ltr">--:--</b>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="tools" class="row">
+      <button id="sound" class="circle" data-icon="volume" aria-label="صدا" title="صدا"></button>
+      <button
+        id="screen"
+        class="circle"
+        data-icon="expand"
+        aria-label="تمام‌صفحه"
+        title="تمام‌صفحه"
+      ></button>
+    </div>
+    <div id="overlay" hidden>
+      <section id="panel" role="dialog" aria-modal="true" aria-labelledby="heading">
+        <button id="close" class="circle" data-icon="close" aria-label="بستن"></button>
+        <div id="emblem"></div>
+        <h2 id="heading"></h2>
+        <div id="instructions" hidden>
+          <p>
+            مودم رو روشن کن و سه ماژول درخشان رو پیدا کن. برگرد و مودم رو راه بنداز، بعد از درِ خروجی فرار
+            کن!
+          </p>
+          <div id="bindings"></div>
+          <p class="tip">فلش فیروزه‌ای رو دنبال کن. اگه مدیر دیدت، بدو و پشت دیوار از دیدش خارج شو.</p>
+        </div>
+        <div id="options" hidden>
+          <label>صدا و موسیقی <input id="audioSwitch" type="checkbox" checked /></label>
+          <label
+            >حساسیت دوربین
+            <input id="sensitivity" type="range" min="40" max="200" value="100" step="5" dir="ltr"
+          /></label>
+          <label
+            >کیفیت تصویر
+            <select id="quality">
+              <option value="auto">خودکار</option>
+              <option value="low">سبک</option>
+              <option value="high">بالا</option>
+            </select></label
+          >
+          <label>کاهش حرکت تصویر <input id="motion" type="checkbox" /></label>
+        </div>
+        <div id="stats" hidden>
+          <div>زمان شما<b dir="ltr" id="finalTime"></b></div>
+          <div>ماژول‌ها<b id="finalCount"></b></div>
+          <div>بهترین زمان<b class="best" dir="ltr"></b></div>
+        </div>
+        <div id="feedback" aria-live="polite"></div>
+        <div id="actions"></div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
